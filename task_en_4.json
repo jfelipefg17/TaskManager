@@ -1,0 +1,9 @@
+{
+  "title": "Database Optimization",
+  "description": "Optimize database queries to improve system response time and performance",
+  "dueDate": "2025-10-28",
+  "dueTime": "17:30",
+  "priority": "HIGH",
+  "difficulty": 5,
+  "exp": 200
+}

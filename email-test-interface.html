@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Functionality Test</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        h2 {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+        .form-group {
+            margin: 15px 0;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        input, textarea, select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        button {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            margin: 5px;
+            transition: transform 0.2s;
+        }
+        button:hover {
+            transform: translateY(-2px);
+        }
+        button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+        .result {
+            margin: 10px 0;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+        .config-note {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 Email Functionality Test Suite</h1>
+        
+        <div class="config-note">
+            <strong>⚙️ Configuration:</strong> Make sure your backend SMTP is configured in <code>application.properties</code> with your Outlook credentials for actual email sending.
+        </div>
+
+        <div class="test-section">
+            <h2>🌐 Server Configuration</h2>
+            <div class="form-group">
+                <label for="backendUrl">Backend URL:</label>
+                <input type="text" id="backendUrl" value="http://localhost:8080">
+            </div>
+            <div class="form-group">
+                <label for="frontendUrl">Frontend URL:</label>
+                <input type="text" id="frontendUrl" value="http://localhost:5173">
+            </div>
+            <div class="form-group">
+                <label for="testEmail">Test Email Address:</label>
+                <input type="email" id="testEmail" value="test@example.com">
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📧 Backend Email Service Tests</h2>
+            <button onclick="testEmailHealthCheck()">Test Email Service Health</button>
+            <button onclick="testSimpleEmail()">Send Simple Email</button>
+            <button onclick="testHtmlEmail()">Send HTML Email</button>
+            <button onclick="testTaskNotification()">Send Task Notification</button>
+            <button onclick="testTaskCompletion()">Send Task Completion</button>
+            <button onclick="runAllBackendTests()">Run All Backend Tests</button>
+            <div id="backendResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🎯 Custom Email Test</h2>
+            <div class="form-group">
+                <label for="customTo">To:</label>
+                <input type="email" id="customTo" value="">
+            </div>
+            <div class="form-group">
+                <label for="customSubject">Subject:</label>
+                <input type="text" id="customSubject" value="Custom Test Email">
+            </div>
+            <div class="form-group">
+                <label for="customBody">Body:</label>
+                <textarea id="customBody" rows="4">This is a custom test email sent from the HTML test interface.</textarea>
+            </div>
+            <div class="checkbox-group">
+                <input type="checkbox" id="customIsHtml">
+                <label for="customIsHtml">Send as HTML</label>
+            </div>
+            <button onclick="sendCustomEmail()">Send Custom Email</button>
+            <div id="customResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🖥️ Frontend Tests</h2>
+            <button onclick="testFrontendPages()">Test Frontend Pages</button>
+            <button onclick="openEmailPreferences()">Open Email Preferences Page</button>
+            <div id="frontendResults"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 Test Results Summary</h2>
+            <div id="summaryResults">
+                <div class="info">Click any test button above to start testing...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let testResults = [];
+
+        function getUrls() {
+            return {
+                backend: document.getElementById('backendUrl').value,
+                frontend: document.getElementById('frontendUrl').value,
+                testEmail: document.getElementById('testEmail').value
+            };
+        }
+
+        function addResult(name, success, message, details = null) {
+            const result = {
+                name,
+                success,
+                message,
+                details,
+                timestamp: new Date().toLocaleTimeString()
+            };
+            testResults.push(result);
+            updateSummary();
+            return result;
+        }
+
+        function showResult(elementId, result) {
+            const element = document.getElementById(elementId);
+            const div = document.createElement('div');
+            div.className = `result ${result.success ? 'success' : 'error'}`;
+            div.textContent = `[${result.timestamp}] ${result.name}: ${result.message}`;
+            if (result.details) {
+                div.textContent += `\nDetails: ${result.details}`;
+            }
+            element.appendChild(div);
+        }
+
+        function updateSummary() {
+            const summary = document.getElementById('summaryResults');
+            const total = testResults.length;
+            const passed = testResults.filter(r => r.success).length;
+            const failed = total - passed;
+            
+            summary.innerHTML = `
+                <div class="info">
+                    Total Tests: ${total} | Passed: ${passed} | Failed: ${failed}
+                    ${total > 0 ? `\nSuccess Rate: ${((passed/total)*100).toFixed(1)}%` : ''}
+                </div>
+            `;
+        }
+
+        async function makeRequest(url, method = 'GET', body = null) {
+            try {
+                const options = {
+                    method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                };
+                
+                if (body) {
+                    options.body = JSON.stringify(body);
+                }
+
+                const response = await fetch(url, options);
+                const text = await response.text();
+                
+                return {
+                    success: response.ok,
+                    status: response.status,
+                    data: text,
+                    error: response.ok ? null : `HTTP ${response.status}: ${text}`
+                };
+            } catch (error) {
+                return {
+                    success: false,
+                    status: 0,
+                    data: null,
+                    error: error.message
+                };
+            }
+        }
+
+        async function testEmailHealthCheck() {
+            const { backend } = getUrls();
+            const response = await makeRequest(`${backend}/api/email/test`);
+            const result = addResult(
+                'Email Health Check',
+                response.success,
+                response.success ? 'Service is healthy' : response.error,
+                response.data
+            );
+            showResult('backendResults', result);
+        }
+
+        async function testSimpleEmail() {
+            const { backend, testEmail } = getUrls();
+            const emailData = {
+                to: testEmail,
+                subject: 'Test Email from HTML Interface',
+                body: `This is a test email sent from the HTML test interface at ${new Date().toLocaleString()}. Email service is working!`,
+                isHtml: false
+            };
+            
+            const response = await makeRequest(`${backend}/api/email/send`, 'POST', emailData);
+            const result = addResult(
+                'Simple Email',
+                response.success,
+                response.success ? `Email sent to ${testEmail}` : response.error,
+                response.data
+            );
+            showResult('backendResults', result);
+        }
+
+        async function testHtmlEmail() {
+            const { backend, testEmail } = getUrls();
+            const emailData = {
+                to: testEmail,
+                subject: 'HTML Test Email from HTML Interface',
+                body: `
+                    <html>
+                    <body>
+                        <h2>🎉 HTML Email Test</h2>
+                        <p>This is a <strong>HTML email</strong> sent from the HTML test interface.</p>
+                        <p>Sent at: <em>${new Date().toLocaleString()}</em></p>
+                        <ul>
+                            <li>✅ HTML formatting works</li>
+                            <li>✅ Email service is functional</li>
+                            <li>✅ Backend API is responding</li>
+                        </ul>
+                    </body>
+                    </html>
+                `,
+                isHtml: true
+            };
+            
+            const response = await makeRequest(`${backend}/api/email/send`, 'POST', emailData);
+            const result = addResult(
+                'HTML Email',
+                response.success,
+                response.success ? `HTML email sent to ${testEmail}` : response.error,
+                response.data
+            );
+            showResult('backendResults', result);
+        }
+
+        async function testTaskNotification() {
+            const { backend, testEmail } = getUrls();
+            const url = `${backend}/api/email/task-notification?to=${encodeURIComponent(testEmail)}&taskTitle=${encodeURIComponent('HTML Test Task')}&message=${encodeURIComponent('This is a task notification test from HTML interface.')}`;
+            
+            const response = await makeRequest(url, 'POST');
+            const result = addResult(
+                'Task Notification',
+                response.success,
+                response.success ? `Task notification sent to ${testEmail}` : response.error,
+                response.data
+            );
+            showResult('backendResults', result);
+        }
+
+        async function testTaskCompletion() {
+            const { backend, testEmail } = getUrls();
+            const url = `${backend}/api/email/task-completion?to=${encodeURIComponent(testEmail)}&taskTitle=${encodeURIComponent('HTML Test Task')}&expGained=100`;
+            
+            const response = await makeRequest(url, 'POST');
+            const result = addResult(
+                'Task Completion',
+                response.success,
+                response.success ? `Task completion sent to ${testEmail}` : response.error,
+                response.data
+            );
+            showResult('backendResults', result);
+        }
+
+        async function sendCustomEmail() {
+            const { backend } = getUrls();
+            const to = document.getElementById('customTo').value;
+            const subject = document.getElementById('customSubject').value;
+            const body = document.getElementById('customBody').value;
+            const isHtml = document.getElementById('customIsHtml').checked;
+            
+            if (!to || !subject || !body) {
+                alert('Please fill in all fields for custom email');
+                return;
+            }
+            
+            const emailData = { to, subject, body, isHtml };
+            const response = await makeRequest(`${backend}/api/email/send`, 'POST', emailData);
+            const result = addResult(
+                'Custom Email',
+                response.success,
+                response.success ? `Custom email sent to ${to}` : response.error,
+                response.data
+            );
+            showResult('customResults', result);
+        }
+
+        async function testFrontendPages() {
+            const { frontend } = getUrls();
+            
+            // Test main page
+            const mainResponse = await makeRequest(frontend);
+            const mainResult = addResult(
+                'Frontend Main Page',
+                mainResponse.success,
+                mainResponse.success ? 'Main page accessible' : mainResponse.error,
+                `Status: ${mainResponse.status}`
+            );
+            showResult('frontendResults', mainResult);
+            
+            // Test email preferences page
+            const prefsResponse = await makeRequest(`${frontend}/profile/email-preferences`);
+            const prefsResult = addResult(
+                'Email Preferences Page',
+                prefsResponse.success,
+                prefsResponse.success ? 'Email preferences page accessible' : prefsResponse.error,
+                `Status: ${prefsResponse.status}`
+            );
+            showResult('frontendResults', prefsResult);
+        }
+
+        async function runAllBackendTests() {
+            const results = document.getElementById('backendResults');
+            results.innerHTML = '<div class="info">Running all backend tests...</div>';
+            
+            await testEmailHealthCheck();
+            await testSimpleEmail();
+            await testHtmlEmail();
+            await testTaskNotification();
+            await testTaskCompletion();
+        }
+
+        function openEmailPreferences() {
+            const { frontend } = getUrls();
+            window.open(`${frontend}/profile/email-preferences`, '_blank');
+        }
+
+        // Initialize test email with the configured one
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('customTo').value = document.getElementById('testEmail').value;
+        });
+    </script>
+</body>
+</html>

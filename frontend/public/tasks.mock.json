@@ -1,0 +1,90 @@
+[
+  {
+    "id": 1,
+    "title": "Complete Project Demo",
+    "done": false,
+    "dueDate": "2025-10-20",
+    "dueTime": "15:30",
+    "difficulty": 8,
+    "exp": 120,
+    "entityyId": 1,
+    "description": "Prepare and deliver the final CS307 project demonstration, including PPT creation and live presentation"
+  },
+  {
+    "id": 2,
+    "title": "Learn Spring Boot",
+    "done": true,
+    "dueDate": "2025-10-15",
+    "dueTime": "18:00",
+    "difficulty": 6,
+    "exp": 80,
+    "entityyId": 1,
+    "description": "In-depth study of Spring Boot framework and REST API development, complete all basic tutorials"
+  },
+  {
+    "id": 3,
+    "title": "Setup MySQL Database",
+    "done": false,
+    "dueDate": "2025-10-12",
+    "dueTime": "10:00",
+    "difficulty": 4,
+    "exp": 50,
+    "entityyId": 2,
+    "description": "Configure local MySQL database for development environment, including user permissions and initial data"
+  },
+  {
+    "id": 4,
+    "title": "Frontend UI Optimization",
+    "done": false,
+    "dueDate": "2025-10-22",
+    "dueTime": "14:00",
+    "difficulty": 7,
+    "exp": 100,
+    "entityyId": 1,
+    "description": "Improve user experience and visual design of task management interface using modern UI components"
+  },
+  {
+    "id": 5,
+    "title": "Write Unit Tests",
+    "done": false,
+    "dueDate": "2025-10-25",
+    "dueTime": "16:30",
+    "difficulty": 5,
+    "exp": 75,
+    "entityyId": 3,
+    "description": "Write comprehensive unit tests for core functionality to ensure code quality and maintainability"
+  },
+  {
+    "id": 6,
+    "title": "Team Meeting - Project Progress",
+    "done": false,
+    "dueDate": "2025-10-10",
+    "dueTime": "09:00",
+    "difficulty": 2,
+    "exp": 20,
+    "entityyId": 1,
+    "description": "Discuss current project progress with team members, assign remaining tasks and resolve issues"
+  },
+  {
+    "id": 7,
+    "title": "Code Refactoring - User Auth Module",
+    "done": false,
+    "dueDate": "2025-10-08",
+    "dueTime": "17:00",
+    "difficulty": 9,
+    "exp": 150,
+    "entityyId": 2,
+    "description": "Refactor user authentication and authorization module to improve security and code readability"
+  },
+  {
+    "id": 8,
+    "title": "Documentation Writing",
+    "done": true,
+    "dueDate": "2025-10-14",
+    "dueTime": "12:00",
+    "difficulty": 3,
+    "exp": 40,
+    "entityyId": 3,
+    "description": "Write project API documentation and user manual, ensure documentation completeness and accuracy"
+  }
+]

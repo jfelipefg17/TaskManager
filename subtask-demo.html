@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-cn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>子任务显示测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 1rem;
+            background: #f5f5f5;
+        }
+        .demo-container {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .task-info {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            border-left: 4px solid #3b82f6;
+        }
+        .subtasks-section {
+            border: 1px solid #e5e7eb;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .subtasks-header {
+            background: #f9fafb;
+            padding: 1rem;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .stats {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            font-size: 0.875rem;
+        }
+        .progress-bar {
+            width: 120px;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10b981, #059669);
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+        .subtask {
+            padding: 1rem;
+            border-bottom: 1px solid #f1f3f4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .subtask:last-child {
+            border-bottom: none;
+        }
+        .subtask-info {
+            flex: 1;
+        }
+        .subtask-title {
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+        .subtask-desc {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+        .priority-badge {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .priority-high {
+            background: #fef2f2;
+            color: #dc2626;
+        }
+        .priority-medium {
+            background: #fef3c7;
+            color: #d97706;
+        }
+        .priority-low {
+            background: #f0f9ff;
+            color: #0284c7;
+        }
+        .status {
+            font-weight: 600;
+            color: #6b7280;
+        }
+        .btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn:hover {
+            background: #2563eb;
+        }
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #6b7280;
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <h1>子任务显示功能演示</h1>
+        
+        <div class="task-info">
+            <h2 id="task-title">加载中...</h2>
+            <p id="task-desc">正在获取任务信息...</p>
+        </div>
+
+        <div class="subtasks-section">
+            <div class="subtasks-header">
+                <h3>📋 子任务</h3>
+                <div class="stats">
+                    <span id="completion-badge">0/0 completed</span>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <span id="completion-percentage">0%</span>
+                </div>
+            </div>
+            
+            <div id="subtasks-list">
+                <div class="loading">正在加载子任务...</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <a href="http://localhost:5173/tasks/1" class="btn" target="_blank">
+                在Vue应用中查看完整功能
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // 获取任务信息
+        async function loadTaskData() {
+            try {
+                // 获取任务信息
+                const taskResponse = await fetch('http://localhost:8080/api/tasks/1');
+                const task = await taskResponse.json();
+                
+                document.getElementById('task-title').textContent = task.title || '主要任务';
+                document.getElementById('task-desc').textContent = task.description || '包含多个子任务的测试任务';
+                
+                // 获取子任务
+                const subtasksResponse = await fetch('http://localhost:8080/api/tasks/1/subtasks');
+                const subtasks = await subtasksResponse.json();
+                
+                // 获取统计信息
+                const statsResponse = await fetch('http://localhost:8080/api/tasks/1/subtasks/completion-stats');
+                const stats = await statsResponse.json();
+                
+                // 更新完成统计
+                document.getElementById('completion-badge').textContent = 
+                    `${stats.completedCount}/${stats.totalCount} completed`;
+                document.getElementById('completion-percentage').textContent = 
+                    `${Math.round(stats.completionPercentage)}%`;
+                document.getElementById('progress-fill').style.width = 
+                    `${stats.completionPercentage}%`;
+                
+                // 显示子任务列表
+                const subtasksList = document.getElementById('subtasks-list');
+                if (subtasks.length === 0) {
+                    subtasksList.innerHTML = '<div class="loading">暂无子任务</div>';
+                } else {
+                    subtasksList.innerHTML = subtasks.map(subtask => `
+                        <div class="subtask">
+                            <div class="subtask-info">
+                                <div class="subtask-title">${subtask.title || '未命名子任务'}</div>
+                                <div class="subtask-desc">${subtask.description || '无描述'}</div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 1rem;">
+                                <span class="priority-badge priority-${subtask.priority?.toLowerCase() || 'medium'}">
+                                    ${subtask.priority || 'MEDIUM'}
+                                </span>
+                                <span class="status">${subtask.status || 'TODO'}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+            } catch (error) {
+                console.error('Failed to load data:', error);
+                document.getElementById('subtasks-list').innerHTML = 
+                    '<div class="loading" style="color: #dc2626;">加载失败，请确保后端服务器正在运行</div>';
+            }
+        }
+        
+        // 页面加载时获取数据
+        loadTaskData();
+    </script>
+</body>
+</html>

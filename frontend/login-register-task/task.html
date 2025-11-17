@@ -1,0 +1,119 @@
+<!-- tasks.html: Page for Task CRUD. Redirect here after login. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tasks</title>
+</head>
+<body>
+    <h1>Tasks</h1>
+    <ul id="taskList"></ul>
+
+    <h2>Create Task</h2>
+    <form id="createForm">
+        <input type="number" id="entityyId" placeholder="Entityy ID" required>
+        <input type="checkbox" id="done"> Done
+        <input type="number" id="difficulty" placeholder="Difficulty" required>
+        <input type="number" id="exp" placeholder="Exp" required>
+        <input type="date" id="dueDate" required>
+        <button type="submit">Create</button>
+    </form>
+
+    <h2>Update Task</h2>
+    <form id="updateForm">
+        <input type="number" id="updateId" placeholder="Task ID" required>
+        <input type="number" id="updateEntityyId" placeholder="Entityy ID" required>
+        <input type="checkbox" id="updateDone"> Done
+        <input type="number" id="updateDifficulty" placeholder="Difficulty" required>
+        <input type="number" id="updateExp" placeholder="Exp" required>
+        <input type="date" id="updateDueDate" required>
+        <button type="submit">Update</button>
+    </form>
+
+    <h2>Delete Task</h2>
+    <input type="number" id="deleteId" placeholder="Task ID" required>
+    <button onclick="deleteTask()">Delete</button>
+
+    <script>
+        const apiBase = 'http://localhost:8080/api/tasks';
+        const token = localStorage.getItem('jwt');
+        if (!token) window.location.href = 'index.html';
+
+        async function fetchTasks() {
+            try {
+                const res = await fetch(apiBase, {
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const tasks = await res.json();
+                const list = document.getElementById('taskList');
+                list.innerHTML = '';
+                tasks.forEach(task => {
+                    const li = document.createElement('li');
+                    li.textContent = `ID: ${task.taskId}, Entityy: ${task.entityyId}, Done: ${task.done}, Diff: ${task.difficulty}, Exp: ${task.exp}, Due: ${task.dueDate}`;
+                    list.appendChild(li);
+                });
+            } catch (err) {
+                alert('Error: ' + err);
+            }
+        }
+
+        document.getElementById('createForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const data = {
+                entityyId: parseInt(document.getElementById('entityyId').value),
+                done: document.getElementById('done').checked,
+                difficulty: parseInt(document.getElementById('difficulty').value),
+                exp: parseInt(document.getElementById('exp').value),
+                dueDate: new Date(document.getElementById('dueDate').value)
+            };
+            try {
+                await fetch(apiBase, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(data)
+                });
+                fetchTasks();
+            } catch (err) {
+                alert('Error: ' + err);
+            }
+        });
+
+        document.getElementById('updateForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const id = document.getElementById('updateId').value;
+            const data = {
+                entityyId: parseInt(document.getElementById('updateEntityyId').value),
+                done: document.getElementById('updateDone').checked,
+                difficulty: parseInt(document.getElementById('updateDifficulty').value),
+                exp: parseInt(document.getElementById('updateExp').value),
+                dueDate: new Date(document.getElementById('updateDueDate').value)
+            };
+            try {
+                await fetch(`${apiBase}/${id}`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+                    body: JSON.stringify(data)
+                });
+                fetchTasks();
+            } catch (err) {
+                alert('Error: ' + err);
+            }
+        });
+
+        async function deleteTask() {
+            const id = document.getElementById('deleteId').value;
+            try {
+                await fetch(`${apiBase}/${id}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                fetchTasks();
+            } catch (err) {
+                alert('Error: ' + err);
+            }
+        }
+
+        fetchTasks(); // Load tasks on page load
+    </script>
+</body>
+</html>

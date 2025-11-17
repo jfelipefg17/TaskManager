@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Welcome - InfiniteTaskLeveling</title>
+    <link rel="stylesheet" href="styles/welcome.css">
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to InfiniteTaskLeveling!</h1>
+
+        <div id="messageCard" class="card success-card">
+            You are successfully authenticated via JWT.
+        </div>
+
+        <div class="info-box">
+            <p><strong>Username:</strong> <span id="displayUsername"></span></p>
+            <p><strong>Email:</strong> <span id="displayEmail"></span></p>
+            <p><strong>JWT:</strong> <span id="displayJwt" style="word-break: break-all; font-size: 0.8em;"></span></p>
+        </div>
+
+        <div class="button-group">
+            <button id="secureTestBtn" class="btn primary">Test Secure Endpoint</button>
+            <a href="task.html" class="btn secondary">Add Task</a>
+            <button id="scheduleBtn" class="btn secondary">View Schedule</button>
+            <button id="logoutBtn" class="btn danger">Logout</button>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8080/api/auth';
+        const token = localStorage.getItem('token');
+        const username = localStorage.getItem('username');
+        const email = localStorage.getItem('email');
+
+        function showMessage(msg, isError = false) {
+            const card = document.getElementById('messageCard');
+            card.textContent = msg;
+            card.className = isError ? 'card error-card' : 'card success-card';
+            card.style.display = 'block';
+        }
+
+        if (!token || !username || !email) {
+            alert("Session expired or unauthorized. Redirecting...");
+            localStorage.clear();
+            window.location.href = 'login.html';
+        } else {
+            document.getElementById('displayUsername').textContent = username;
+            document.getElementById('displayEmail').textContent = email;
+            document.getElementById('displayJwt').textContent = token;
+        }
+
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            localStorage.clear();
+            showMessage('Logged out. Redirecting...', false);
+            setTimeout(() => window.location.href = 'login.html', 700);
+        });
+
+        document.getElementById('secureTestBtn').addEventListener('click', async () => {
+            try {
+                const res = await fetch(`${API_URL}/secure-test`, {
+                    method: 'GET',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+                const data = await res.text();
+                if (!res.ok) throw new Error(data || 'Request failed.');
+                showMessage(`Secure data received: ${data}`, false);
+            } catch (err) {
+                showMessage(err.message, true);
+            }
+        });
+    </script>
+</body>
+</html>

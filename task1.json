@@ -1,0 +1,9 @@
+{
+  "title": "完成项目文档",
+  "description": "编写详细的项目文档，包括API说明和用户手册",
+  "dueDate": "2025-10-25",
+  "dueTime": "18:00",
+  "priority": "HIGH",
+  "difficulty": 3,
+  "exp": 100
+}

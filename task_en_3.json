@@ -1,0 +1,9 @@
+{
+  "title": "Fix Critical Bug",
+  "description": "Resolve urgent production issue affecting user login system",
+  "dueDate": "2025-10-21",
+  "dueTime": "12:00",
+  "priority": "URGENT",
+  "difficulty": 4,
+  "exp": 150
+}

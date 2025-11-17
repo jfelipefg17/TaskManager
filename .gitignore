@@ -1,0 +1,33 @@
+# IntelliJ IDEA
+/.idea
+*.iml
+*.iws
+out/
+
+# Maven / Gradle
+/target/
+/build/
+
+# Logs
+*.log
+
+# Spring Boot
+*.class
+*.jar
+*.war
+
+# Node / Vue
+/node_modules/
+/dist/
+/npm-debug.log
+yarn-error.log
+package-lock.json
+yarn.lock
+
+# OS específicos
+.DS_Store
+Thumbs.db
+
+# Otros
+.env
+

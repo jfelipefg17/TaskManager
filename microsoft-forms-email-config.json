@@ -1,0 +1,133 @@
+{
+  "formTitle": "Email Request Form",
+  "formDescription": "Submit an email request with recipient, subject, and message content",
+  "formSettings": {
+    "requireSignIn": true,
+    "allowAnonymousResponses": false,
+    "oneResponsePerPerson": false,
+    "acceptingResponses": true,
+    "showProgressBar": true,
+    "shuffleQuestions": false,
+    "theme": "blue"
+  },
+  "questions": [
+    {
+      "id": "receiver",
+      "type": "text",
+      "title": "Email Recipient",
+      "subtitle": "Enter the email address of the recipient",
+      "required": true,
+      "validation": {
+        "type": "email",
+        "errorMessage": "Please enter a valid email address"
+      },
+      "placeholder": "example@company.com",
+      "settings": {
+        "maxLength": 100,
+        "allowMultipleLines": false
+      }
+    },
+    {
+      "id": "title",
+      "type": "text",
+      "title": "Email Subject/Title",
+      "subtitle": "Enter the subject line for your email",
+      "required": true,
+      "validation": {
+        "type": "text",
+        "minLength": 1,
+        "maxLength": 255,
+        "errorMessage": "Subject must be between 1 and 255 characters"
+      },
+      "placeholder": "Enter email subject here...",
+      "settings": {
+        "maxLength": 255,
+        "allowMultipleLines": false
+      }
+    },
+    {
+      "id": "body",
+      "type": "longAnswer",
+      "title": "Email Body/Message",
+      "subtitle": "Enter the main content of your email message",
+      "required": true,
+      "validation": {
+        "type": "text",
+        "minLength": 1,
+        "maxLength": 5000,
+        "errorMessage": "Message body cannot be empty and must be less than 5000 characters"
+      },
+      "placeholder": "Type your email message here...",
+      "settings": {
+        "maxLength": 5000,
+        "allowMultipleLines": true,
+        "rows": 8
+      }
+    }
+  ],
+  "submitButton": {
+    "text": "Send Email Request",
+    "confirmationMessage": "Thank you! Your email request has been submitted successfully."
+  },
+  "integrations": {
+    "powerAutomate": {
+      "enabled": true,
+      "triggerOnSubmit": true,
+      "workflowName": "Email Sender Workflow",
+      "description": "Automatically sends email using Power Automate when form is submitted"
+    },
+    "sharePoint": {
+      "enabled": true,
+      "listName": "Email Requests",
+      "saveResponses": true
+    }
+  },
+  "responseHandling": {
+    "emailNotification": {
+      "enabled": true,
+      "recipients": ["admin@company.com"],
+      "subject": "New Email Request Submitted"
+    },
+    "autoResponse": {
+      "enabled": true,
+      "message": "Your email request has been received and will be processed shortly."
+    }
+  },
+  "formStructure": {
+    "sections": [
+      {
+        "title": "Email Details",
+        "description": "Please fill in all the required information for your email request",
+        "questions": ["receiver", "title", "body"]
+      }
+    ]
+  },
+  "powerAutomateMapping": {
+    "description": "Field mapping for Power Automate integration",
+    "fieldMappings": [
+      {
+        "formField": "receiver",
+        "powerAutomateVariable": "emailRecipient",
+        "dataType": "string",
+        "validation": "email"
+      },
+      {
+        "formField": "title",
+        "powerAutomateVariable": "emailSubject",
+        "dataType": "string",
+        "validation": "required"
+      },
+      {
+        "formField": "body",
+        "powerAutomateVariable": "emailBody",
+        "dataType": "string",
+        "validation": "required"
+      }
+    ]
+  },
+  "exampleSubmission": {
+    "receiver": "john.doe@company.com",
+    "title": "Task Assignment Notification",
+    "body": "Hello John,\n\nYou have been assigned a new task: Build Company Website.\n\nPlease check your task dashboard for more details.\n\nBest regards,\nTask Management System"
+  }
+}

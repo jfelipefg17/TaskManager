@@ -1,0 +1,9 @@
+{
+  "title": "Code Review Session",
+  "description": "Review new feature implementations and ensure code quality standards",
+  "dueDate": "2025-10-22",
+  "dueTime": "16:00",
+  "priority": "MEDIUM",
+  "difficulty": 2,
+  "exp": 50
+}
